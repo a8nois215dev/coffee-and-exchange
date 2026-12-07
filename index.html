@@ -1,0 +1,218 @@
+
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>コーヒー１杯の向こう側</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+
+<body>
+    <main>
+        <header class="hero">
+            <p class="eyebrow">為替と、私たちの暮らし</p>
+            <h1>コーヒー1杯の<br>向こう側。</h1>
+           <p>
+           いつもの500円の一杯。<br>
+           円安になると、いくら変わるのでしょう。<br>
+           予想して、たどって、為替と暮らしのつながりを確かめてみよう。
+           </p>
+            
+            <a href="#quiz-title">まずは予想してみる ↓</a>
+        </header>
+        <section aria-labelledby="quiz-title">
+    <p class="eyebrow">いつもの一杯から考える</p>
+    <h2 id="quiz-title">円安で、500円のコーヒーは高くなる？</h2>
+    <p>たとえば、1ドル150円から165円へ。必要な円が10％増えたら？</p>
+
+    <div class="quiz-options">
+        <button type="button" data-answer="same" aria-pressed="false">
+            コーヒーも10％高くなる
+        </button>
+        <button type="button" data-answer="depends" aria-pressed="false">
+            必ず10％高くなるとは限らない
+        </button>
+        <button type="button" data-answer="unsure" aria-pressed="false">
+            まだ分からない
+        </button>
+    </div>
+
+    <div id="quiz-explanation" class="result-card" hidden>
+        <p id="quiz-feedback" role="status"></p>
+        <p>
+            一杯の価格には、豆の代金だけでなく、
+            輸送費・焙煎・人件費・家賃なども関わります。
+            為替が10％動いても、店頭価格が同じ割合で変わるとは限りません。
+        </p>
+        <a href="#journey-title">一杯が届くまでを見てみる ↓</a>
+    </div>
+
+    <p class="note">500円は説明用の例です。</p>
+</section>
+
+        <section aria-labelledby="journey-title">
+            <p class="eyebrow">一杯が届くまで</p>
+            <h2 id="journey-title">海外の農園から、あなたの手元へ。</h2>
+            <ol class="journey">
+    <li>
+        <strong>海外の農園</strong>
+        <p>コーヒー豆が育ち、収穫される。</p>
+    </li>
+    <li>
+        <strong>輸入</strong>
+        <p>海外へ代金を払う。外貨建てなら為替が関係する。</p>
+    </li>
+    <li>
+        <strong>焙煎</strong>
+        <p>豆を煎る。設備やエネルギー、人の仕事が必要。</p>
+    </li>
+    <li>
+        <strong>お店</strong>
+        <p>一杯をいれる。人件費や家賃なども関わる。</p>
+    </li>
+    <li>
+        <strong>あなたの一杯</strong>
+        <p>さまざまな費用を背景に、お店が価格を決める。</p>
+    </li>
+</ol>
+            <p>
+                海外から豆を買う場面に注目してみましょう。
+                同じ100ドルの支払いでも、
+                為替レートによって必要な円は変わります。
+            </p>
+        </section>
+
+        <section id="experience" aria-labelledby="experience-title">
+            <details>
+    <summary>もう一歩。海外へ支払う豆の代金で試す</summary>
+
+            <p class="eyebrow">金額で確かめる</p>
+            <h2 id="experience-title">同じ豆を買うなら、何円変わる？</h2>
+
+            <label for="budget">海外へ支払う豆の代金（米ドル）</label>
+            <div class="quiz-options">
+    <button type="button" data-rate="160" aria-pressed="true">
+        円安になったら？ 150円 → 160円
+    </button>
+    <button type="button" data-rate="140" aria-pressed="false">
+        円高になったら？ 150円 → 140円
+    </button>
+</div>
+            <input id="budget" type="number"
+                   value="100" min="0" max="1000000" step="0.01">
+
+            <p class="note">
+                100ドルは説明用の仮定です。
+                実際の豆の相場や、一杯分の原価を表すものではありません。
+            </p>
+
+            <div class="result-card" role="status" aria-atomic="true">
+                <p>比較日からの円換算額の変化</p>
+                <p id="result">これから計算機能を追加します。</p>
+                <p id="breakdown"></p>
+                <p class="note">この割合は、外貨建ての豆の代金を円に換算した場合の変化です。500円のコーヒーの値上がり率を示すものではありません。</p>
+            </div>
+            </details>
+        </section>
+<section class="data-panel" aria-labelledby="actual-title">
+    <p class="eyebrow">実際のデータで確かめる</p>
+    <h2 id="actual-title">現実の為替は、どう動いた？</h2>
+    <p>
+        過去5年のドル円レートを取得し、最初と最新の観測日を比べます。当時500円だった一杯に、この為替変化を当てはめてみましょう。
+    </p>
+
+    <button id="load-rates" type="button">
+        実際のレートを取得する
+    </button>
+
+    <p id="actual-status" role="status">
+        ボタンを押すと、外部サービスからデータを取得します。
+    </p>
+
+    <div id="actual-result" class="result-card" hidden>
+        <p id="actual-dates"></p>
+        <p id="actual-difference"></p>
+        <p class="note">
+            為替レートは実際の観測値です。一杯の価格は、下のシミュレーターと同じ費用構成で、費用増減を全額価格に反映したモデル試算です。
+        </p>
+    </div>
+</section>
+        <section class="coffee-panel" aria-labelledby="price-title">
+    <p class="eyebrow">いつもの一杯で考える</p>
+    <h2 id="price-title">500円のコーヒー。円安になったら？</h2>
+    <p>
+        1ドル150円のとき、一杯500円のお店。
+        為替を動かして、同じ利益額を保つための価格を見てみましょう。
+    </p>
+
+    <label for="coffee-rate">
+        為替レート
+        <output id="coffee-rate-label" for="coffee-rate">
+            1米ドル＝150円
+        </output>
+    </label>
+
+    <input id="coffee-rate" type="range"
+           min="100" max="200" value="150" step="1">
+
+    <div class="result-card" role="status" aria-atomic="true">
+        <p>同じ利益額を保つなら、一杯</p>
+        <p id="coffee-price">500円</p>
+        <p id="coffee-monthly"></p>
+        <p id="coffee-impact"></p>
+    </div>
+
+    <h3>一杯の中で、何が変わった？</h3>
+    <div id="coffee-cost-bar" class="cost-bar" aria-hidden="true"></div>
+    <dl id="coffee-costs"></dl>
+    <h3>それでも、お店が500円を守ったら？</h3>
+<p>
+    値上げを抑えてくれたら、私たちの支払いはどう変わる？
+    そのとき、お店に残る利益も見てみましょう。
+</p>
+
+<label for="shop-policy">お店の価格対応を選ぶ</label>
+<select id="shop-policy">
+    <option value="1">費用の変化を全部、価格に反映</option>
+    <option value="0.5">費用の変化を半分、価格に反映</option>
+    <option value="0">500円に据え置く</option>
+</select>
+
+<div class="result-card" role="status" aria-atomic="true">
+    <p id="shop-selling-price"></p>
+    <p id="shop-remaining-profit"></p>
+</div>
+
+<p class="note">
+    売れる杯数は同じと仮定しています。
+    売値は1円単位に丸め、一杯あたりの利益を計算します。
+</p>
+
+    <details>
+        <summary>試算の前提を見る</summary>
+        <p>
+            これは説明用のお店のモデルです。
+            基準の500円を、豆60円、輸送20円、
+            エネルギー30円、人件費150円、
+            家賃・その他140円、利益100円と設定しています。
+        </p>
+        <p>
+            外貨価格と使用量を固定し、豆の費用は全額、
+            輸送とエネルギーの費用は半分を為替に連動させます。
+            人件費、家賃・その他、利益額は一定です。
+            実際のお店の原価や価格を予測するものではありません。
+        </p>
+    </details>
+</section>
+
+        <footer>
+            <p>コーヒー1杯の向こう側｜為替を学ぶための制作サイト</p>
+        </footer>
+    </main>
+</body>
+</html>
